@@ -94,5 +94,10 @@
       "manageable": true
     }
   ],
-  "consultant_override": null
+  "consultant_verdict": {
+    "verdict": "suitable",
+    "reason": "",
+    "by": "",
+    "date": ""
+  }
 }

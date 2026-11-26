@@ -29,6 +29,7 @@ LABELS = {
     "conditional": "يُوصى به بتحفظ",
     "not_recommended": "لا يُوصى به",
 }
+VERDICTS = {"suitable": "ملائم", "unsuitable": "غير ملائم"}
 CONF_RANK = {"low": 0, "medium": 1, "high": 2}
 CONF_AR = {"low": "منخفضة", "medium": "متوسطة", "high": "عالية"}
 SOURCE_AR = {"interview": "المقابلة", "psychometrics": "المقياس", "cv": "السيرة"}
@@ -189,16 +190,24 @@ def evaluate(data):
     if excluded:
         warnings.append("جدارات مستبعدة بقرار المستشار (أعيد توزيع وزنها): " + "، ".join(excluded))
 
-    override = data.get("consultant_override")
-    final = LABELS[rec]
-    if override:
-        key = override.get("recommendation")
-        if key not in LABELS:
-            raise InputError(f"consultant_override.recommendation يجب أن يكون أحد: {list(LABELS)}")
-        for f in ("reason", "by", "date"):
-            if not str(override.get(f) or "").strip():
-                raise InputError(f"consultant_override يتطلب الحقل '{f}'")
-        final = LABELS[key]
+    if data.get("consultant_override") is not None:
+        raise InputError("consultant_override أُلغي — استخدم consultant_verdict (انظر 08-scoring.md)")
+    verdict = data.get("consultant_verdict")
+    final_verdict, alignment = None, None
+    if verdict:
+        v = verdict.get("verdict")
+        if v not in VERDICTS:
+            raise InputError("consultant_verdict.verdict يجب أن يكون suitable (ملائم) أو unsuitable (غير ملائم)")
+        conflict = (v == "unsuitable" and rec == "recommend") or (v == "suitable" and rec == "not_recommended")
+        if conflict:
+            for f in ("reason", "by", "date"):
+                if not str(verdict.get(f) or "").strip():
+                    raise InputError(f"الحكم ({VERDICTS[v]}) يخالف المؤشر الآلي ({LABELS[rec]}) — "
+                                     f"يتطلب consultant_verdict الحقل '{f}' لتوثيق سبب الحكم")
+            alignment = "مخالف للمؤشر الآلي — السبب موثّق"
+        else:
+            alignment = "متسق مع المؤشر الآلي"
+        final_verdict = VERDICTS[v]
 
     for r in rows:
         r.pop("composite_raw")
@@ -215,8 +224,9 @@ def evaluate(data):
         "overall_confidence": overall_conf,
         "auto_recommendation": LABELS[rec],
         "reasons": reasons,
-        "final_recommendation": final,
-        "override": override,
+        "final_verdict": final_verdict or "بانتظار حكم المستشار",
+        "verdict_alignment": alignment,
+        "verdict": verdict,
         "status": status,
         "warnings": warnings,
     }
@@ -238,12 +248,19 @@ def print_report(r):
     print("-" * 92)
     print(f"الدرجة الإجمالية: {r['overall_score']:.2f} / 5")
     print(f"نسبة الملاءمة: {r['fit_pct']}% — {r['fit_band']}  |  مستوى الثقة الإجمالي: {CONF_AR[r['overall_confidence']]}")
-    print(f"التوصية الآلية: {r['auto_recommendation']}")
+    print(f"المؤشر الآلي: {r['auto_recommendation']}")
     for x in r["reasons"]:
         print(f"  • {x}")
-    if r["override"]:
-        o = r["override"]
-        print(f"التوصية النهائية (قرار المستشار {o['by']} بتاريخ {o['date']}): {r['final_recommendation']} — {o['reason']}")
+    if r["verdict"]:
+        v = r["verdict"]
+        line = f"حكم المستشار: {r['final_verdict']} ({r['verdict_alignment']})"
+        if v.get("reason"):
+            line += f" — {v['reason']}"
+        if v.get("by"):
+            line += f" [{v['by']}، {v.get('date', '')}]"
+        print(line)
+    else:
+        print("حكم المستشار: بانتظار حكم المستشار")
     print(f"حالة النتيجة: {r['status']}")
     for w in r["warnings"]:
         print(f"⚠ {w}")
@@ -270,7 +287,7 @@ def compare(paths):
         print(f"{n:<40}{cells}")
     print("-" * len(head))
     for label, key in (("الدرجة الإجمالية", "overall_score"), ("نسبة الملاءمة %", "fit_pct"),
-                       ("الثقة", "overall_confidence"), ("التوصية", "final_recommendation")):
+                       ("الثقة", "overall_confidence"), ("المؤشر الآلي", "auto_recommendation"), ("الحكم", "final_verdict")):
         vals = [CONF_AR.get(r[key], r[key]) if key == "overall_confidence" else r[key] for r in results]
         print(f"{label:<40}" + "".join(f"{str(v):>16}" for v in vals))
 
