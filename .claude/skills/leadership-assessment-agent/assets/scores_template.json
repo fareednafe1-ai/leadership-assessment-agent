@@ -1,71 +1,161 @@
 {
-  "candidate": "المرشح أ",
-  "position": "مدير عام — جهة حكومية",
+  "candidate": "المرشح أ (مثال)",
+  "position": "مدير عام — جهة وقفية",
   "psychometric_used": "hogan",
+  "group_weights": {
+    "الجدارات القيادية الأساسية": 40,
+    "إمكانات المدير": 15,
+    "متطلبات المنصب": 30,
+    "هوجان BASIS": 15
+  },
   "competencies": [
     {
-      "name": "التفكير الاستراتيجي واستشراف المستقبل",
-      "weight": 20,
-      "critical": true,
-      "scores": {
-        "cv": 3,
-        "psychometrics": 3,
-        "interview": 5
-      },
-      "confidence": "high",
-      "conflict_flag": false
-    },
-    {
-      "name": "قيادة التغيير والتحول",
-      "weight": 20,
-      "critical": true,
-      "scores": {
-        "cv": 4,
-        "psychometrics": 3,
-        "interview": 3
-      },
-      "confidence": "medium",
-      "conflict_flag": false
-    },
-    {
-      "name": "التوجه بالنتائج وإدارة الأداء",
-      "weight": 15,
-      "critical": false,
-      "scores": {
-        "cv": 4,
-        "psychometrics": 4,
-        "interview": 4
-      },
-      "confidence": "high",
-      "conflict_flag": false
-    },
-    {
-      "name": "بناء الفرق وقيادتها",
-      "weight": 10,
+      "name": "المعنى والغرض",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "التحفيز",
       "critical": false,
       "scores": {
         "cv": null,
-        "psychometrics": 2,
-        "interview": 3
-      },
-      "confidence": "medium",
-      "conflict_flag": false
-    },
-    {
-      "name": "التأثير وبناء الشراكات",
-      "weight": 10,
-      "critical": false,
-      "scores": {
-        "cv": 3,
-        "psychometrics": 3,
+        "psychometrics": null,
         "interview": 4
       },
       "confidence": "medium",
       "conflict_flag": false
     },
     {
-      "name": "النزاهة والمساءلة",
-      "weight": 15,
+      "name": "الاستقلالية",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "التحفيز",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "الدافعية للإنجاز",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "التحفيز",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "اتخاذ القرار",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "التأثير",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "الالتزام بالمعايير",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "التأثير",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "الشجاعة",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "التأثير",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "الانضباط والتنظيم",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "أسلوب العمل",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التوجه نحو التميز",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "أسلوب العمل",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التوجه نحو الأهداف",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "أسلوب العمل",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التعاون",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "الانتماء",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "الحفاظ على العلاقات المهنية",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "الانتماء",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "المسؤولية والمساءلة",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "الانتماء",
       "critical": true,
       "scores": {
         "cv": null,
@@ -76,24 +166,199 @@
       "conflict_flag": false
     },
     {
-      "name": "المرونة والاتزان تحت الضغط",
-      "weight": 10,
+      "name": "التفكير التحليلي",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "عملية التفكير",
       "critical": false,
       "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التفكير الابتكاري",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "عملية التفكير",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التعلم وبناء الخبرة",
+      "group": "الجدارات القيادية الأساسية",
+      "domain": "عملية التفكير",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "توجيه الفريق نحو النتائج",
+      "group": "إمكانات المدير",
+      "domain": "التحفيز",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": null
+      },
+      "confidence": "medium",
+      "conflict_flag": false,
+      "excluded": true,
+      "exclusion_note": "لم يُلاحظ خلال المقابلة — استبعاد بقرار المستشار"
+    },
+    {
+      "name": "إدارة المحادثات الصعبة",
+      "group": "إمكانات المدير",
+      "domain": "التأثير",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "تنظيم العمل وتنسيق الموارد",
+      "group": "إمكانات المدير",
+      "domain": "أسلوب العمل",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "تمكين الآخرين وتنميتهم",
+      "group": "إمكانات المدير",
+      "domain": "الانتماء",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": null
+      },
+      "confidence": "medium",
+      "conflict_flag": false,
+      "excluded": true,
+      "exclusion_note": "لم يُلاحظ خلال المقابلة — استبعاد بقرار المستشار"
+    },
+    {
+      "name": "بناء الثقة",
+      "group": "إمكانات المدير",
+      "domain": "الانتماء",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "الاتصال الاستراتيجي وإدارة السمعة",
+      "group": "متطلبات المنصب",
+      "critical": true,
+      "scores": {
         "cv": 3,
-        "psychometrics": 2,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التأثير وبناء الشراكات",
+      "group": "متطلبات المنصب",
+      "critical": true,
+      "scores": {
+        "cv": 3,
+        "psychometrics": null,
         "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التفكير الاستراتيجي واستشراف المستقبل",
+      "group": "متطلبات المنصب",
+      "critical": false,
+      "scores": {
+        "cv": 2,
+        "psychometrics": null,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "الفطنة المؤسسية والسياسية",
+      "group": "متطلبات المنصب",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "ملاءمة التوظيف العامة",
+      "group": "هوجان BASIS",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": 3,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "ملاءمة الوظيفة",
+      "group": "هوجان BASIS",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": 3,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "ملاءمة المنظمة",
+      "group": "هوجان BASIS",
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": 5,
+        "interview": 4
       },
       "confidence": "medium",
       "conflict_flag": false
     }
   ],
-  "hds_risks_confirmed": [
-    {
-      "scale": "Bold",
-      "manageable": true
-    }
-  ],
+  "hds_risks_confirmed": [],
   "consultant_verdict": {
     "verdict": "suitable",
     "reason": "",

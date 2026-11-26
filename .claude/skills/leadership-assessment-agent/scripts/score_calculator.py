@@ -91,11 +91,25 @@ def evaluate(data):
     if not comps:
         raise InputError("لا توجد جدارات")
 
+    group_weights = data.get("group_weights") or {}
+    for g, gw in group_weights.items():
+        if isinstance(gw, bool) or not isinstance(gw, (int, float)) or gw < 0:
+            raise InputError(f"group_weights['{g}'] يجب أن يكون رقماً غير سالب")
+    active_in_group = {}
+    for c in comps:
+        if not c.get("excluded") and c.get("group"):
+            active_in_group[c["group"]] = active_in_group.get(c["group"], 0) + 1
+
     rows, excluded, blocked, warnings = [], [], [], []
     for c in comps:
         name = c.get("name", "?")
+        group = c.get("group")
         w = c.get("weight")
-        if isinstance(w, bool) or not isinstance(w, (int, float)) or w <= 0:
+        if w is None and not c.get("excluded"):
+            if not group or group not in group_weights:
+                raise InputError(f"'{name}': لا يوجد weight ولا group له وزن في group_weights")
+            w = group_weights[group] / active_in_group[group]
+        if not c.get("excluded") and (isinstance(w, bool) or not isinstance(w, (int, float)) or w <= 0):
             raise InputError(f"'{name}': الوزن يجب أن يكون رقماً موجباً")
         scores = c.get("scores", {})
         unknown = set(scores) - set(SOURCES)
@@ -119,7 +133,9 @@ def evaluate(data):
             raise InputError(f"'{name}': confidence يجب أن يكون high أو medium أو low")
         rows.append({
             "name": name,
-            "weight": w,
+            "group": group,
+            "domain": c.get("domain"),
+            "weight": round(w, 3),
             "critical": bool(c.get("critical")),
             "scores": s,
             "effective_source_weights": {k: round(v, 3) for k, v in eff.items()},
@@ -140,6 +156,20 @@ def evaluate(data):
 
     wsum = sum(r["weight"] for r in rows)
     overall = sum(r["composite_raw"] * r["weight"] for r in rows) / wsum
+
+    def summarize(key):
+        out = {}
+        for r_ in rows:
+            k = r_.get(key)
+            if not k:
+                continue
+            acc = out.setdefault(k, [0.0, 0.0, 0])
+            acc[0] += r_["composite_raw"] * r_["weight"]
+            acc[1] += r_["weight"]
+            acc[2] += 1
+        return {k: {"score": round(v[0] / v[1], 2), "level": level(v[0] / v[1]), "items": v[2]} for k, v in out.items()}
+    groups_summary = summarize("group")
+    domains_summary = summarize("domain")
     fit = (overall - 1) / 4 * 100
 
     crit = [r for r in rows if r["critical"]]
@@ -218,6 +248,8 @@ def evaluate(data):
         "source_weights": sw,
         "competencies": rows,
         "excluded": excluded,
+        "groups": groups_summary,
+        "domains": domains_summary,
         "overall_score": round(overall, 2),
         "fit_pct": int(round(fit)),
         "fit_band": fit_band(fit),
@@ -243,9 +275,13 @@ def print_report(r):
         g = lambda k: "-" if s.get(k) is None else f"{s[k]:g}"
         star = "★ " if c["critical"] else "  "
         flag = " ⚠" if c["conflict_flag"] else ""
-        print(f"{star}{c['name']:<38}{c['weight']:>6}{g('cv'):>6}{g('psychometrics'):>7}{g('interview'):>8}"
+        print(f"{star}{c['name']:<38}{c['weight']:>6.1f}{g('cv'):>6}{g('psychometrics'):>7}{g('interview'):>8}"
               f"{c['composite']:>8.2f}  {c['level']:<11} {CONF_AR[c['confidence']]}{flag}")
     print("-" * 92)
+    if r["groups"]:
+        print("ملخص المجموعات: " + " | ".join(f"{k}: {v['score']:.2f} ({v['level']})" for k, v in r["groups"].items()))
+    if r["domains"]:
+        print("ملف المجالات:   " + " | ".join(f"{k}: {v['score']:.2f}" for k, v in r["domains"].items()))
     print(f"الدرجة الإجمالية: {r['overall_score']:.2f} / 5")
     print(f"نسبة الملاءمة: {r['fit_pct']}% — {r['fit_band']}  |  مستوى الثقة الإجمالي: {CONF_AR[r['overall_confidence']]}")
     print(f"المؤشر الآلي: {r['auto_recommendation']}")
@@ -286,6 +322,9 @@ def compare(paths):
             cells += f"{(c['composite'] if c else '-'):>16}"
         print(f"{n:<40}{cells}")
     print("-" * len(head))
+    gnames = list(results[0]["groups"].keys())
+    for g in gnames:
+        print(f"{g:<40}" + "".join(f"{r['groups'].get(g, {}).get('score', '-'):>16}" for r in results))
     for label, key in (("الدرجة الإجمالية", "overall_score"), ("نسبة الملاءمة %", "fit_pct"),
                        ("الثقة", "overall_confidence"), ("المؤشر الآلي", "auto_recommendation"), ("الحكم", "final_verdict")):
         vals = [CONF_AR.get(r[key], r[key]) if key == "overall_confidence" else r[key] for r in results]
