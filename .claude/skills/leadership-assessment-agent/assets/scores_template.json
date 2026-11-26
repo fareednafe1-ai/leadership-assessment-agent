@@ -1,0 +1,98 @@
+{
+  "candidate": "المرشح أ",
+  "position": "مدير عام — جهة حكومية",
+  "psychometric_used": "hogan",
+  "competencies": [
+    {
+      "name": "التفكير الاستراتيجي واستشراف المستقبل",
+      "weight": 20,
+      "critical": true,
+      "scores": {
+        "cv": 3,
+        "psychometrics": 3,
+        "interview": 5
+      },
+      "confidence": "high",
+      "conflict_flag": false
+    },
+    {
+      "name": "قيادة التغيير والتحول",
+      "weight": 20,
+      "critical": true,
+      "scores": {
+        "cv": 4,
+        "psychometrics": 3,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التوجه بالنتائج وإدارة الأداء",
+      "weight": 15,
+      "critical": false,
+      "scores": {
+        "cv": 4,
+        "psychometrics": 4,
+        "interview": 4
+      },
+      "confidence": "high",
+      "conflict_flag": false
+    },
+    {
+      "name": "بناء الفرق وقيادتها",
+      "weight": 10,
+      "critical": false,
+      "scores": {
+        "cv": null,
+        "psychometrics": 2,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "التأثير وبناء الشراكات",
+      "weight": 10,
+      "critical": false,
+      "scores": {
+        "cv": 3,
+        "psychometrics": 3,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "النزاهة والمساءلة",
+      "weight": 15,
+      "critical": true,
+      "scores": {
+        "cv": null,
+        "psychometrics": null,
+        "interview": 4
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    },
+    {
+      "name": "المرونة والاتزان تحت الضغط",
+      "weight": 10,
+      "critical": false,
+      "scores": {
+        "cv": 3,
+        "psychometrics": 2,
+        "interview": 3
+      },
+      "confidence": "medium",
+      "conflict_flag": false
+    }
+  ],
+  "hds_risks_confirmed": [
+    {
+      "scale": "Bold",
+      "manageable": true
+    }
+  ],
+  "consultant_override": null
+}

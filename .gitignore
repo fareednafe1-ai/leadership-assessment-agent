@@ -1,0 +1,6 @@
+# بيانات المرشحين — سرية ولا تُرفع
+candidates/*
+!candidates/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store
